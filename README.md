@@ -9,6 +9,5 @@ Mark Vicente pv25419
 Duarte Alves pv26547
 
 
-Website fictício para uma empresa fictícia, nada disto é real, obrigado. 
-
+Website fictício sobre um restaurante chamado Sabor e Tradição, um restaurante antigo ficticio de Viseu, que precisava de mais presença online.
 2026/2027
