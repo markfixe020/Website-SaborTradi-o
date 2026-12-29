@@ -113,10 +113,6 @@ $("#nav").onclick = () => alternarNav(false);
 mostrarPratos();
 
 // Animações ao surgir, vídeo com lazy loading e topo compacto
-// O YouTube só é carregado quando o visitante carrega no botão
-$("#verVideo").onclick = e => {
-  e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/7s1dqV8p1ss?autoplay=1&playsinline=1&cc_load_policy=1" title="Sente o sabor da tradição" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-};
 if ("IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
   const observar = (alvos, acao, opcoes) => {
@@ -152,4 +148,104 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connec
       botao.textContent = parado ? "Continuar vídeo" : "Pausar vídeo";
     };
   });
+}
+
+// Galeria "polaroids no estendal", adaptada para JavaScript puro
+// do componente Polaroid Line Carousel de @kedhareswer (21st.dev)
+{
+  const fotos = [
+    ["1517248135467-4c7edcad34c4", "A nossa sala", "Um lugar para ficar à conversa."],
+    ["1556910103-1c02745aae4d", "Na cozinha", "Feito com tempo e com as mãos."],
+    ["1414235077428-338989a2e8c0", "À mesa", "O prato chega, a conversa continua."],
+    ["1504674900247-0877df9cc836", "Para partilhar", "Sabores que juntam a família."],
+    ["1510812431401-41d2bd2722f3", "Um brinde", "Aos de sempre e aos que chegam."],
+    ["1555396273-367ea4eb4db5", "Porta aberta", "Há sempre lugar para mais um."]
+  ];
+  const raiz = $("#varal"), corda = raiz.querySelector("path"), n = fotos.length;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cartas = fotos.map(([id, titulo], i) => {
+    const el = document.createElement("figure");
+    el.dataset.i = i;
+    el.innerHTML = `<div><img src="https://images.unsplash.com/photo-${id}?q=75&w=600&h=600&fit=crop&auto=format" alt="${titulo}" loading="lazy" draggable="false" onerror="this.remove()"></div><figcaption>${titulo}</figcaption>`;
+    raiz.append(el);
+    return el;
+  });
+  let largura, lado, passo, pos = 0, vel = 0, alvo = 0, atual = -1, arrasto, toque = 0, visivel = false, quadro, antes;
+  const angulo = Array(n).fill(0), giro = Array(n).fill(0);
+  const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+  const ir = i => { alvo = limitar(i, 0, n - 1) * passo; };
+  new ResizeObserver(() => {
+    const i = Math.max(atual, 0);
+    largura = raiz.clientWidth;
+    lado = limitar(largura * .62, 170, 280);
+    passo = lado * 1.08;
+    raiz.style.setProperty("--lado", lado + "px");
+    pos = alvo = i * passo;
+  }).observe(raiz);
+
+  function desenhar(agora) {
+    const dt = Math.min(.033, (agora - antes) / 1000);
+    antes = agora;
+    const anterior = pos;
+    if (!arrasto) { // mola que leva até à fotografia escolhida
+      vel += (70 * (alvo - pos) - 16.7 * vel) * dt;
+      pos = calmo ? alvo : pos + vel * dt;
+    }
+    const rapidez = (anterior - pos) / (dt || 1) + (arrasto ? arrasto.v : 0);
+    const perto = limitar(Math.round(pos / passo), 0, n - 1);
+    cartas.forEach((el, i) => {
+      const x = largura / 2 + i * passo - pos;
+      const t = limitar(x / largura, 0, 1);
+      giro[i] += (-38 * angulo[i] - 4.2 * giro[i] + (calmo ? 0 : rapidez * .0034)) * dt;
+      angulo[i] = limitar(angulo[i] + giro[i] * dt, -.6, .6);
+      const brisa = calmo ? 0 : Math.sin(agora / 1300 + i * 1.7) * .012;
+      el.style.transform = `translate(${x - lado / 2}px, ${34 + 184 * t * (1 - t)}px) rotate(${angulo[i] + brisa}rad)`;
+      el.style.zIndex = n - Math.abs(i - perto);
+    });
+    corda.setAttribute("d", `M0 40 Q${largura / 2} 132 ${largura} 40`);
+    if (perto !== atual) {
+      atual = perto;
+      cartas.forEach((el, i) => el.classList.toggle("ativa", i === perto));
+      raiz.querySelector("strong").textContent = fotos[perto][1];
+      raiz.querySelector("p span").textContent = fotos[perto][2];
+    }
+    quadro = visivel ? requestAnimationFrame(desenhar) : 0;
+  }
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    if (visivel && !quadro) { antes = performance.now(); quadro = requestAnimationFrame(desenhar); }
+  }).observe(raiz);
+
+  raiz.onpointerdown = e => {
+    if (e.target.closest(".varal-barra")) return;
+    arrasto = {x: e.clientX, pos, ultimo: e.clientX, v: 0, mexeu: false};
+  };
+  raiz.onpointermove = e => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x;
+    if (!arrasto.mexeu && Math.abs(dx) > 5) { arrasto.mexeu = true; raiz.setPointerCapture(e.pointerId); }
+    if (!arrasto.mexeu) return;
+    arrasto.v = (e.clientX - arrasto.ultimo) * 30;
+    arrasto.ultimo = e.clientX;
+    pos = limitar(arrasto.pos - dx, -passo * .3, (n - .7) * passo);
+  };
+  raiz.onpointerup = raiz.onpointercancel = e => {
+    if (!arrasto) return;
+    const carta = e.target.closest("figure");
+    if (arrasto.mexeu) ir(Math.round((pos - arrasto.v * .15) / passo));
+    else if (carta && e.type === "pointerup") ir(Number(carta.dataset.i));
+    arrasto = null;
+    toque = performance.now();
+  };
+  const andar = d => { toque = performance.now(); ir(atual + d); };
+  raiz.querySelectorAll("[data-passo]").forEach(b => b.onclick = () => andar(Number(b.dataset.passo)));
+  raiz.onkeydown = e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    andar(e.key === "ArrowRight" ? 1 : -1);
+  };
+  // passa sozinho, mas espera enquanto alguém está a mexer
+  if (!calmo) setInterval(() => {
+    if (visivel && !arrasto && !raiz.matches(":hover, :focus-within") && performance.now() - toque > 4500) ir((atual + 1) % n);
+  }, 4500);
 }
