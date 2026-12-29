@@ -8,7 +8,7 @@
   <title>Sabor e Tradição | Restaurante em Viseu</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +17,7 @@
     <button id="abrirMenu" class="hamburguer" aria-label="Abrir navegação" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#historia">A nossa história</a>
+      <a href="#filme">O filme</a>
       <a href="#menu">Menu</a>
       <a href="#reservas">Reservar</a>
       <a href="#contactos">Contactos</a>
@@ -26,9 +27,11 @@
 
   <main>
     <section id="inicio" class="hero">
+      <img class="fundo" src="assets/hero.jpg" alt="" fetchpriority="high" onerror="this.remove()">
       <div>
+        <p class="selo">Casa de família em Viseu há mais de 50 anos</p>
         <h1>Sente o sabor da tradição!</h1>
-        <p>Receitas de família servidas à mesa, em Viseu, há mais de 50 anos.</p>
+        <p>Receitas de família, convívio e cozinha portuguesa autêntica.</p>
         <a class="botao" href="#reservas">Reservar mesa</a>
         <a class="botao claro" href="#menu">Ver o menu</a>
       </div>
@@ -37,6 +40,32 @@
     <section id="historia" class="faixa historia">
       <h2>Como em casa da mãe</h2>
       <p>Há mais de meio século que a nossa cozinha junta famílias e amigos à volta de pratos feitos com tempo. As receitas passam de geração em geração, e a porta continua aberta para quem chega pela primeira vez e para quem já tem a sua mesa.</p>
+    </section>
+
+    <section id="filme" class="faixa">
+      <h2>Uma viagem em três tempos</h2>
+      <ol class="viagem">
+        <li class="surgir"><h3>Reserva a mesa</h3><p>Tira o telemóvel do bolso, escolhe o dia e a hora e envia o pedido.</p></li>
+        <li class="surgir"><h3>Volta a casa da mãe</h3><p>À primeira garfada, regressam o cheiro da cozinha, o som das panelas e o prato servido com um sorriso.</p></li>
+        <li class="surgir"><h3>Sente o sabor</h3><p>De volta ao presente, o mesmo prato está à sua frente, na Sabor e Tradição.</p></li>
+      </ol>
+      <div class="video surgir">
+        <button id="verVideo" aria-label="Ver o filme Sente o sabor da tradição">
+          <img src="https://i.ytimg.com/vi/7s1dqV8p1ss/hqdefault.jpg" alt="" loading="lazy">
+          <span>▶ Ver o filme</span>
+        </button>
+      </div>
+      <p class="ligacao"><a href="https://www.youtube.com/watch?v=7s1dqV8p1ss" target="_blank" rel="noopener">Ver no YouTube</a></p>
+    </section>
+
+    <section class="faixa publico">
+      <h2>Há lugar à mesa para todos</h2>
+      <div class="colunas">
+        <article class="surgir"><h3>Famílias</h3><p>Um ambiente caloroso, para almoços demorados entre gerações.</p></article>
+        <article class="surgir"><h3>Grupos de amigos</h3><p>Pratos generosos e conversa sem pressa.</p></article>
+        <article class="surgir"><h3>Quem visita Viseu</h3><p>Cozinha portuguesa autêntica, feita como se faz cá em casa.</p></article>
+        <article class="surgir"><h3>Os de sempre</h3><p>Os clientes fiéis, que já fazem parte da nossa história.</p></article>
+      </div>
     </section>
 
     <section id="menu" class="faixa">
@@ -61,6 +90,11 @@
         <button class="botao largo">Pedir reserva por WhatsApp</button>
         <small class="largo">Os seus dados servem apenas para tratar esta reserva.</small>
       </form>
+    </section>
+    <section class="faixa redes">
+      <h2>Da nossa cozinha para o seu ecrã</h2>
+      <p>No Instagram, no TikTok e no Facebook mostramos os pratos, os bastidores e a história da família. Já cá veio? Deixe-nos a sua avaliação no Google.</p>
+      <p class="hashtags">#SaborETradição #CozinhaPortuguesa #Viseu #SenteOSaborDaTradição</p>
     </section>
   </main>
 
