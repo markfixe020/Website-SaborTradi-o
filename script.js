@@ -98,4 +98,58 @@ $("[name=data]").onchange = e => e.target.setCustomValidity(
   new Date(e.target.value + "T12:00").getDay() === 1 ? "Estamos fechados à segunda-feira." : "");
 $("#formReserva").onsubmit = e => {
   e.preventDefault();
-... (56 lines left)
+  const r = Object.fromEntries(new FormData(e.target));
+  enviar(`Olá! Quero reservar mesa.\nNome: ${r.nome}\nTelefone: ${r.telefone}\nData: ${r.data.split("-").reverse().join("/")} às ${r.hora}\nPessoas: ${r.pessoas}\nNotas: ${r.notas || "-"}`);
+};
+
+// Navegação no telemóvel
+const alternarNav = aberto => {
+  $("#nav").classList.toggle("aberto", aberto);
+  $("#abrirMenu").setAttribute("aria-expanded", aberto);
+};
+$("#abrirMenu").onclick = () => alternarNav(!$("#nav").classList.contains("aberto"));
+$("#nav").onclick = () => alternarNav(false);
+
+mostrarPratos();
+
+// Animações ao surgir, vídeo com lazy loading e topo compacto
+// O YouTube só é carregado quando o visitante carrega no botão
+$("#verVideo").onclick = e => {
+  e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/7s1dqV8p1ss?autoplay=1&playsinline=1&cc_load_policy=1" title="Sente o sabor da tradição" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+};
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observar = (alvos, acao, opcoes) => {
+    const o = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { acao(e.target); o.unobserve(e.target); }
+    }), opcoes);
+    alvos.forEach(a => o.observe(a));
+  };
+  document.querySelectorAll("h2, .historia p, form, .redes p").forEach(el => el.classList.add("surgir"));
+  observar(document.querySelectorAll(".surgir"), el => el.classList.add("visivel"), {threshold: .15});
+}
+addEventListener("scroll", () => $(".topo").classList.toggle("pequeno", scrollY > 60), {passive: true});
+
+// Vídeo de fundo: sem som (obrigatório para arrancar sozinho) e em repetição.
+// Não carrega se o visitante pedir menos animações ou poupança de dados.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  addEventListener("load", () => {
+    const id = "7s1dqV8p1ss";
+    const leitor = document.createElement("iframe");
+    leitor.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&disablekb=1&rel=0&enablejsapi=1`;
+    leitor.allow = "autoplay; encrypted-media";
+    leitor.referrerPolicy = "strict-origin-when-cross-origin";
+    leitor.title = "Vídeo de fundo";
+    leitor.tabIndex = -1;
+    const botao = $("#pausa");
+    // espera um pouco para não mostrar o ecrã de carregamento do YouTube
+    leitor.onload = () => setTimeout(() => { $("#fundoVideo").classList.add("ativo"); botao.hidden = false; }, 1500);
+    $("#fundoVideo").append(leitor);
+    let parado = false;
+    botao.onclick = () => {
+      parado = !parado;
+      leitor.contentWindow.postMessage(JSON.stringify({event: "command", func: parado ? "pauseVideo" : "playVideo", args: []}), "*");
+      botao.textContent = parado ? "Continuar vídeo" : "Pausar vídeo";
+    };
+  });
+}
