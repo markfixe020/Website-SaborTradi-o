@@ -17,7 +17,7 @@
     <button id="abrirMenu" class="hamburguer" aria-label="Abrir navegação" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#historia">A nossa história</a>
-      <a href="#filme">O filme</a>
+      <a href="#galeria">Galeria</a>
       <a href="#menu">Menu</a>
       <a href="#reservas">Reservar</a>
       <a href="#contactos">Contactos</a>
@@ -44,20 +44,16 @@
       <p>Há mais de meio século que a nossa cozinha junta famílias e amigos à volta de pratos feitos com tempo. As receitas passam de geração em geração, e a porta continua aberta para quem chega pela primeira vez e para quem já tem a sua mesa.</p>
     </section>
 
-    <section id="filme" class="faixa">
-      <h2>Uma viagem em três tempos</h2>
-      <ol class="viagem">
-        <li class="surgir"><h3>Reserva a mesa</h3><p>Tira o telemóvel do bolso, escolhe o dia e a hora e envia o pedido.</p></li>
-        <li class="surgir"><h3>Volta a casa da mãe</h3><p>À primeira garfada, regressam o cheiro da cozinha, o som das panelas e o prato servido com um sorriso.</p></li>
-        <li class="surgir"><h3>Sente o sabor</h3><p>De volta ao presente, o mesmo prato está à sua frente, na Sabor e Tradição.</p></li>
-      </ol>
-      <div class="video surgir">
-        <button id="verVideo" aria-label="Ver o filme Sente o sabor da tradição">
-          <img src="https://i.ytimg.com/vi/7s1dqV8p1ss/hqdefault.jpg" alt="" loading="lazy">
-          <span>▶ Ver o filme</span>
-        </button>
+    <section id="galeria" class="faixa galeria">
+      <h2>Momentos à nossa mesa</h2>
+      <div id="varal" class="varal" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Galeria de fotografias. Arraste ou use as setas.">
+        <svg aria-hidden="true"><path fill="none" stroke="#8a6a4a" stroke-width="1.5"/></svg>
+        <div class="varal-barra">
+          <p aria-live="polite"><strong></strong><span></span></p>
+          <button type="button" data-passo="-1" aria-label="Fotografia anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-passo="1" aria-label="Fotografia seguinte"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
       </div>
-      <p class="ligacao"><a href="https://www.youtube.com/watch?v=7s1dqV8p1ss" target="_blank" rel="noopener">Ver no YouTube</a></p>
     </section>
 
     <section class="faixa publico">
