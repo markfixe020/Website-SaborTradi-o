@@ -8,16 +8,23 @@
   <title>Sabor e Tradição | Restaurante em Viseu</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="carregamento" class="carregamento" role="status" aria-live="polite" hidden>
+    <span class="carregamento-marca" aria-hidden="true">S&amp;T</span>
+    <span>A preparar a mesa…</span>
+    <span class="carregamento-pontos" aria-hidden="true"></span>
+  </div>
   <header class="topo">
     <a class="marca" href="#inicio"><img src="assets/logo.png" alt=""><span>Sabor e Tradição</span></a>
-    <button id="abrirMenu" class="hamburguer" aria-label="Abrir navegação" aria-expanded="false">☰</button>
-    <nav id="nav">
+    <button id="abrirMenu" class="hamburguer" aria-label="Abrir navegação" aria-controls="nav" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Navegação principal">
       <a href="#historia">A nossa história</a>
-      <a href="#filme">O filme</a>
+      <a href="#momentos">Momentos</a>
       <a href="#menu">Menu</a>
       <a href="#reservas">Reservar</a>
       <a href="#contactos">Contactos</a>
@@ -28,9 +35,8 @@
   <main>
     <section id="inicio" class="hero">
       <img class="fundo" src="assets/hero.jpg" alt="" fetchpriority="high" onerror="this.remove()">
-      <div id="fundoVideo" class="fundo-video" aria-hidden="true"></div>
-      <button id="pausa" class="pausa" hidden>Pausar vídeo</button>
-      <div>
+      <div id="heroVideo" class="hero-video" aria-hidden="true"></div>
+      <div class="hero-conteudo">
         <p class="selo">Casa de família em Viseu há mais de 50 anos</p>
         <h1>Sente o sabor da tradição!</h1>
         <p>Receitas de família, convívio e cozinha portuguesa autêntica.</p>
@@ -44,20 +50,44 @@
       <p>Há mais de meio século que a nossa cozinha junta famílias e amigos à volta de pratos feitos com tempo. As receitas passam de geração em geração, e a porta continua aberta para quem chega pela primeira vez e para quem já tem a sua mesa.</p>
     </section>
 
-    <section id="filme" class="faixa">
-      <h2>Uma viagem em três tempos</h2>
-      <ol class="viagem">
-        <li class="surgir"><h3>Reserva a mesa</h3><p>Tira o telemóvel do bolso, escolhe o dia e a hora e envia o pedido.</p></li>
-        <li class="surgir"><h3>Volta a casa da mãe</h3><p>À primeira garfada, regressam o cheiro da cozinha, o som das panelas e o prato servido com um sorriso.</p></li>
-        <li class="surgir"><h3>Sente o sabor</h3><p>De volta ao presente, o mesmo prato está à sua frente, na Sabor e Tradição.</p></li>
-      </ol>
-      <div class="video surgir">
-        <button id="verVideo" aria-label="Ver o filme Sente o sabor da tradição">
-          <img src="https://i.ytimg.com/vi/7s1dqV8p1ss/hqdefault.jpg" alt="" loading="lazy">
-          <span>▶ Ver o filme</span>
-        </button>
+    <section id="momentos" class="faixa momentos">
+      <div class="momentos-intro surgir">
+        <p class="eyebrow">Pequenos momentos, grandes memórias</p>
+        <h2>À mesa, como em família</h2>
+        <p>Sabores que ficam, conversas sem pressa e aquele lugar onde todos se sentem em casa.</p>
       </div>
-      <p class="ligacao"><a href="https://www.youtube.com/watch?v=7s1dqV8p1ss" target="_blank" rel="noopener">Ver no YouTube</a></p>
+      <div id="carouselMemorias" class="polaroid-carousel surgir" role="region" aria-roledescription="carrossel" aria-label="Momentos à mesa no Sabor e Tradição" tabindex="0">
+        <svg class="polaroid-cord" aria-hidden="true"><path></path></svg>
+        <div class="polaroid-slides">
+          <button class="polaroid-card" type="button" data-index="0" aria-label="Ver momento 1: Sabores da casa">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Prato colorido preparado com ingredientes frescos" loading="lazy"></span><span class="polaroid-note">Sabores da casa</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+          <button class="polaroid-card" type="button" data-index="1" aria-label="Ver momento 2: À volta da mesa">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Mesa preparada num restaurante acolhedor" loading="lazy"></span><span class="polaroid-note">À volta da mesa</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+          <button class="polaroid-card" type="button" data-index="2" aria-label="Ver momento 3: Feito com tempo">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Especialidade grelhada servida à mesa" loading="lazy"></span><span class="polaroid-note">Feito com tempo</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+          <button class="polaroid-card" type="button" data-index="3" aria-label="Ver momento 4: À mesa de todos">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Prato de cozinha caseira partilhado à mesa" loading="lazy"></span><span class="polaroid-note">À mesa de todos</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+          <button class="polaroid-card" type="button" data-index="4" aria-label="Ver momento 5: Tradição servida">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Prato tradicional com legumes e ervas frescas" loading="lazy"></span><span class="polaroid-note">Tradição servida</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+          <button class="polaroid-card" type="button" data-index="5" aria-label="Ver momento 6: Histórias à mesa">
+            <span class="polaroid-print"><span class="polaroid-photo"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Mesa posta para uma refeição especial" loading="lazy"></span><span class="polaroid-note">Histórias à mesa</span></span><span class="polaroid-peg" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="polaroid-controls">
+          <div class="polaroid-caption" aria-live="polite">
+            <span id="polaroidTitulo" class="polaroid-title">Sabores da casa</span>
+            <span id="polaroidSubtitulo" class="polaroid-subtitle">Receitas de família, feitas com carinho.</span>
+          </div>
+          <span class="polaroid-count"><b id="polaroidAtual">01</b> / 06</span>
+          <button id="polaroidAnterior" class="polaroid-arrow" type="button" aria-label="Momento anterior">←</button>
+          <button id="polaroidSeguinte" class="polaroid-arrow" type="button" aria-label="Momento seguinte">→</button>
+        </div>
+      </div>
     </section>
 
     <section class="faixa publico">
@@ -74,7 +104,9 @@
       <h2>O nosso menu</h2>
       <input id="procurar" type="search" placeholder="Procurar prato" aria-label="Procurar prato">
       <div id="categorias" class="categorias"></div>
-      <div id="pratos" class="pratos" aria-live="polite"></div>
+      <div id="pratos" class="pratos" aria-live="polite" aria-busy="true">
+        <p>O menu será apresentado assim que a página estiver pronta.</p>
+      </div>
     </section>
 
     <section id="reservas" class="faixa reservas">
