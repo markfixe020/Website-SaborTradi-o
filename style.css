@@ -113,3 +113,13 @@ dialog{background:#f8efdc}dialog[open]{animation:entrar .3s}
 @keyframes aproximar{from{transform:scale(1.15)}}
 @keyframes saltar{50%{transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .surgir{opacity:1;transform:none}}
+
+/* Vídeo de fundo na primeira secção */
+.hero{min-height:88vh}
+.fundo-video{position:absolute;inset:0;z-index:-1;overflow:hidden;container-type:size;pointer-events:none;opacity:0;transition:opacity 1s}
+.fundo-video.ativo{opacity:1}
+.fundo-video::after{content:"";position:absolute;inset:0;background:#2e1a1099}
+/* 9/16 = vídeo vertical. Cobre toda a secção, cortando o que sobra */
+.hero .fundo-video>iframe{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,100cqh*9/16);aspect-ratio:9/16;border:0;scale:1.15;filter:sepia(.35);animation:none}
+.pausa{position:absolute;right:1.75rem;bottom:1.75rem;z-index:1;background:#2e1a10cc;color:#fff;border:1px solid var(--creme);padding:.3rem .8rem;font-size:.85rem}
+.pausa[hidden]{display:none}
