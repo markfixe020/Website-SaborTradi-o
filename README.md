@@ -1,7 +1,7 @@
-# Website-Sabor e Tradição
+# Website Sabor e Tradição
 ____________________________________________________________
 
-- Website feito para a cadeira de Comunicação e Multimédia -
+## Website feito para a cadeira de Comunicação e Multimédia 
 
 ____________________________________________________________
 
