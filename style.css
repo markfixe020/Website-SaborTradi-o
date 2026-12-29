@@ -90,15 +90,7 @@ h2::after{content:"❦";display:block;color:var(--laranja);font-size:1.6rem}
 .viagem,.colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;text-align:center}
 .viagem{list-style:none;counter-reset:t}
 .viagem li,.colunas article{border:4px double var(--laranja);padding:1.5rem;background:var(--creme)}
-.viagem li::before{counter-increment:t;content:counter(t,upper-roman);font:2rem Anton,sans-serif;color:var(--laranja)}
 .publico{background:var(--creme)}.publico article{background:#f8efdc}
-.video{max-width:320px;margin:2.5rem auto 0;text-align:center}
-.video{aspect-ratio:9/16;border:8px double var(--laranja);background:var(--escuro)}
-.video button,.video iframe,.video img{display:block;width:100%;height:100%;border:0}
-.video button{position:relative;padding:0;background:none}
-.video img{object-fit:cover;filter:sepia(.4)}
-.video span{position:absolute;inset:auto 1rem 1.5rem;background:var(--laranja);color:#fff;padding:.7rem;font-weight:700}
-.ligacao{text-align:center;margin-top:1rem}.ligacao a{color:var(--laranja)}
 .foto{overflow:hidden;border:3px solid var(--creme);box-shadow:0 0 0 1px var(--laranja)}
 .foto img,.grande img{width:100%;height:100%;object-fit:cover;filter:sepia(.25);transition:transform .4s}
 .prato:hover img{transform:scale(1.1)}
@@ -123,3 +115,19 @@ dialog{background:#f8efdc}dialog[open]{animation:entrar .3s}
 .hero .fundo-video>iframe{position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,100cqh*9/16);aspect-ratio:9/16;border:0;scale:1.15;filter:sepia(.35);animation:none}
 .pausa{position:absolute;right:1.75rem;bottom:1.75rem;z-index:1;background:#2e1a10cc;color:#fff;border:1px solid var(--creme);padding:.3rem .8rem;font-size:.85rem}
 .pausa[hidden]{display:none}
+
+/* Galeria de polaroids */
+.galeria{padding-inline:0}
+.varal{position:relative;height:540px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.varal>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.varal figure{position:absolute;left:0;top:0;width:var(--lado);transform-origin:50% 0;background:#fffdf7;padding:10px 10px 0;box-shadow:0 16px 26px -14px #0008}
+.varal figure::before{content:"";position:absolute;left:calc(50% - 6px);top:-14px;width:12px;height:30px;border-radius:2px;background:#c9a067;box-shadow:0 2px 3px #0004}
+.varal figure div{aspect-ratio:1;background:#d9c9ac;overflow:hidden}
+.varal figure img{width:100%;height:100%;object-fit:cover;filter:sepia(.3);pointer-events:none}
+.varal figure:not(.ativa){filter:brightness(.9) saturate(.7)}
+.varal figcaption{height:48px;display:grid;place-items:center;font-style:italic}
+.varal-barra{position:absolute;left:max(1rem,8vw);right:max(1rem,8vw);bottom:0;display:flex;align-items:center;gap:.75rem;cursor:default}
+.varal-barra p{flex:1;min-width:0;line-height:1.4}
+.varal-barra strong{display:block;font:400 1.4rem Anton,sans-serif}
+.varal-barra button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--laranja);background:none;color:var(--laranja);display:grid;place-items:center}
+.varal-barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
