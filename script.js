@@ -129,3 +129,27 @@ if ("IntersectionObserver" in window) {
   observar(document.querySelectorAll(".surgir"), el => el.classList.add("visivel"), {threshold: .15});
 }
 addEventListener("scroll", () => $(".topo").classList.toggle("pequeno", scrollY > 60), {passive: true});
+
+// Vídeo de fundo: sem som (obrigatório para arrancar sozinho) e em repetição.
+// Não carrega se o visitante pedir menos animações ou poupança de dados.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  addEventListener("load", () => {
+    const id = "7s1dqV8p1ss";
+    const leitor = document.createElement("iframe");
+    leitor.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&disablekb=1&rel=0&enablejsapi=1`;
+    leitor.allow = "autoplay; encrypted-media";
+    leitor.referrerPolicy = "strict-origin-when-cross-origin";
+    leitor.title = "Vídeo de fundo";
+    leitor.tabIndex = -1;
+    const botao = $("#pausa");
+    // espera um pouco para não mostrar o ecrã de carregamento do YouTube
+    leitor.onload = () => setTimeout(() => { $("#fundoVideo").classList.add("ativo"); botao.hidden = false; }, 1500);
+    $("#fundoVideo").append(leitor);
+    let parado = false;
+    botao.onclick = () => {
+      parado = !parado;
+      leitor.contentWindow.postMessage(JSON.stringify({event: "command", func: parado ? "pauseVideo" : "playVideo", args: []}), "*");
+      botao.textContent = parado ? "Continuar vídeo" : "Pausar vídeo";
+    };
+  });
+}
