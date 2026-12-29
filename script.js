@@ -16,7 +16,7 @@ const pratos = [
 ];
 const $ = s => document.querySelector(s);
 const euros = v => v.toLocaleString("pt-PT", {style:"currency", currency:"EUR"});
-const foto = img => `style="background-image:url(assets/${img}.jpg)"`;
+const foto = (img, nome) => `<img src="assets/${img}.jpg" alt="${nome}" loading="lazy" decoding="async" onerror="this.remove()">`;
 const enviar = texto => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 let categoria = "Entradas";
 let pedido = [];
@@ -27,7 +27,7 @@ function mostrarPratos() {
   const lista = pratos.filter(p => termo ? p[1].toLowerCase().includes(termo) : p[0] === categoria);
   $("#pratos").innerHTML = lista.map(([, nome, preco, desc, img]) => `
     <button class="prato" data-nome="${nome}">
-      <span class="foto" ${foto(img)}></span>
+      <span class="foto">${foto(img, nome)}</span>
       <span><h3>${nome}</h3><p>${desc}</p><span class="preco">${euros(preco)}</span></span>
     </button>`).join("") || "<p>Nenhum prato encontrado. Experimente outro nome.</p>";
 }
@@ -50,7 +50,7 @@ $("#pratos").onclick = e => {
   const [, nome, preco, desc, img] = pratos.find(p => p[1] === botao.dataset.nome);
   const extras = nome === "Francesinha Especial" ? [["Extra queijo",2],["Batata frita extra",2]] : [];
   const j = $("#janelaPrato");
-  j.innerHTML = `<div class="grande" ${foto(img)}></div><div class="corpo">
+  j.innerHTML = `<div class="grande">${foto(img, nome)}</div><div class="corpo">
     <button class="fechar" aria-label="Fechar">×</button><h2>${nome}</h2><p>${desc}</p>
     ${extras.map(([n, v]) => `<label class="opcao"><input type="checkbox" value="${v}" data-extra="${n}"> ${n} (+ ${euros(v)})</label>`).join("")}
     <button class="botao" id="juntar"></button></div>`;
@@ -68,7 +68,13 @@ $("#pratos").onclick = e => {
   j.showModal();
 };
 
-const contar = () => $("#contador").textContent = pedido.length;
+const contar = () => {
+  const c = $("#contador");
+  c.textContent = pedido.length;
+  c.classList.remove("salta");
+  void c.offsetWidth; // reinicia a animação
+  c.classList.add("salta");
+};
 
 function mostrarPedido() {
   const total = pedido.reduce((s, p) => s + p.preco, 0);
@@ -105,3 +111,21 @@ $("#abrirMenu").onclick = () => alternarNav(!$("#nav").classList.contains("abert
 $("#nav").onclick = () => alternarNav(false);
 
 mostrarPratos();
+
+// Animações ao surgir, vídeo com lazy loading e topo compacto
+// O YouTube só é carregado quando o visitante carrega no botão
+$("#verVideo").onclick = e => {
+  e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/7s1dqV8p1ss?autoplay=1&playsinline=1&cc_load_policy=1" title="Sente o sabor da tradição" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+};
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observar = (alvos, acao, opcoes) => {
+    const o = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { acao(e.target); o.unobserve(e.target); }
+    }), opcoes);
+    alvos.forEach(a => o.observe(a));
+  };
+  document.querySelectorAll("h2, .historia p, form, .redes p").forEach(el => el.classList.add("surgir"));
+  observar(document.querySelectorAll(".surgir"), el => el.classList.add("visivel"), {threshold: .15});
+}
+addEventListener("scroll", () => $(".topo").classList.toggle("pequeno", scrollY > 60), {passive: true});
