@@ -1,1 +1,70 @@
+:root{--laranja:#b84a00;--escuro:#2e1a10;--creme:#fff8f2;--verde:#24713a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font:1rem/1.65 "Open Sans",system-ui,sans-serif;color:var(--escuro);background:#fff}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
 
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1.5rem;background:var(--laranja);color:#fff;padding:.6rem max(1rem,4vw);padding-top:calc(.6rem + env(safe-area-inset-top))}
+.topo a{color:#fff;text-decoration:none;font-weight:600}
+.marca{display:flex;align-items:center;gap:.6rem;margin-right:auto}
+.marca img{height:52px}
+.marca span{font:400 1.35rem Anton,Impact,sans-serif}
+nav{display:flex;gap:1.5rem}
+.pedido-btn{border:2px solid #fff;background:none;color:#fff;border-radius:2rem;padding:.35rem .9rem}
+.pedido-btn b{background:#fff;color:var(--laranja);border-radius:1rem;padding:0 .5rem}
+.hamburguer{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
+
+.hero{min-height:78vh;display:flex;align-items:center;padding:3rem max(1rem,8vw);color:#fff;background:linear-gradient(90deg,#2e1a10e6,#2e1a1055),url(assets/hero.jpg) center/cover,var(--escuro)}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);max-width:11ch}
+.hero p{font-size:1.2rem;margin:1rem 0 2rem;max-width:36ch}
+.botao{display:inline-block;background:var(--laranja);color:#fff;border:2px solid var(--laranja);border-radius:.4rem;padding:.75rem 1.4rem;font-weight:700;text-decoration:none;margin:0 .5rem .5rem 0;text-align:center}
+.botao.claro{background:none;border-color:#fff}
+
+.faixa{padding:4.5rem max(1rem,8vw)}
+.historia{background:var(--laranja);color:#fff;border-block:10px double #fff}
+.historia p{max-width:62ch;font-size:1.15rem}
+
+#procurar,form input,form select,form textarea{width:100%;padding:.7rem .9rem;border:1px solid #cbb5a6;border-radius:.4rem;background:#fff}
+#procurar{max-width:420px}
+.categorias{display:flex;gap:1.5rem;overflow-x:auto;margin:1.2rem 0;border-bottom:1px solid #e6d8ce}
+.categorias button{background:none;border:0;border-bottom:4px solid transparent;padding:.5rem 0;white-space:nowrap;font-weight:600}
+.categorias button[aria-pressed=true]{border-color:var(--laranja);color:var(--laranja)}
+.pratos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 3rem}
+.prato{display:flex;gap:1rem;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid #e6d8ce;padding:1rem 0}
+.foto{flex:none;width:100px;height:100px;border-radius:.5rem;background:#f3e3d6 center/cover}
+.prato h3{font-size:1.3rem}
+.prato p{font-size:.9rem;line-height:1.45}
+.preco{color:var(--verde);font-weight:700}
+
+.reservas{background:var(--creme)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:640px;margin-top:1.5rem}
+label{font-weight:600}
+.largo{grid-column:1/-1}
+
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;background:var(--escuro);color:#fff;padding:3rem max(1rem,8vw) calc(2rem + env(safe-area-inset-bottom))}
+footer img{height:130px}
+footer a{color:#fff}
+.nota{grid-column:1/-1;font-size:.85rem;opacity:.75}
+
+dialog{margin:auto;width:min(94vw,480px);max-height:90dvh;border:0;border-radius:.8rem;color:var(--escuro)}
+dialog::backdrop{background:#0009}
+.corpo{padding:1.25rem}
+.corpo .botao{width:100%;margin-top:1rem}
+.grande{height:220px;background:#f3e3d6 center/cover}
+.fechar{float:right;background:none;border:0;font-size:1.6rem}
+.opcao{display:block;font-weight:400;padding:.35rem 0}
+.linha{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #e6d8ce}
+
+@media(max-width:760px){
+  .hamburguer{display:block}
+  .marca span{display:none}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--laranja);padding:1rem}
+  nav.aberto{display:flex}
+  form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
